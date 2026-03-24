@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare SaaS - Demo</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .hidden { display: none; }
+        .block { display: block; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+
+        // Mock data
+        const mockPatients = [
+            { id: '1', name: 'John Doe', age: 45, gender: 'male', email: 'john.doe@email.com', phone: '+1 234-567-8901', condition: 'Hypertension', lastVisit: '2024-03-15', status: 'active' },
+            { id: '2', name: 'Jane Smith', age: 32, gender: 'female', email: 'jane.smith@email.com', phone: '+1 234-567-8902', condition: 'Diabetes Type 2', lastVisit: '2024-03-18', status: 'active' },
+            { id: '3', name: 'Robert Johnson', age: 67, gender: 'male', email: 'robert.j@email.com', phone: '+1 234-567-8903', condition: 'Heart Disease', lastVisit: '2024-03-20', status: 'critical' },
+            { id: '4', name: 'Emily Davis', age: 28, gender: 'female', email: 'emily.davis@email.com', phone: '+1 234-567-8904', condition: 'Asthma', lastVisit: '2024-03-10', status: 'inactive' }
+        ];
+
+        function LoginPage({ onLogin }) {
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+            const [error, setError] = useState('');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (email === 'admin@healthcare.com' && password === 'admin123') {
+                    onLogin({ email, displayName: 'Admin User' });
+                } else {
+                    setError('Invalid credentials');
+                }
+            };
+
+            return (
+                <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4">
+                    <div className="max-w-md w-full space-y-8">
+                        <div>
+                            <div className="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-blue-600">
+                                <i data-lucide="log-in" className="h-6 w-6 text-white"></i>
+                            </div>
+                            <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                                Healthcare SaaS Platform
+                            </h2>
+                            <p className="mt-2 text-center text-sm text-gray-600">
+                                Sign in to your account
+                            </p>
+                        </div>
+                        
+                        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+                            <div className="rounded-md shadow-sm -space-y-px">
+                                <input
+                                    type="email"
+                                    required
+                                    className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                    placeholder="Email address"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                />
+                                <input
+                                    type="password"
+                                    required
+                                    className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                    placeholder="Password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                />
+                            </div>
+
+                            {error && (
+                                <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-md text-sm">
+                                    {error}
+                                </div>
+                            )}
+
+                            <button
+                                type="submit"
+                                className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
+                            >
+                                Sign in
+                            </button>
+
+                            <div className="text-center text-xs text-gray-500">
+                                <p>Demo credentials:</p>
+                                <p>Email: admin@healthcare.com</p>
+                                <p>Password: admin123</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            );
+        }
+
+        function DashboardPage() {
+            const stats = [
+                { title: 'Total Patients', value: '1,234', change: '+12%', icon: 'users' },
+                { title: 'Active Patients', value: '892', change: '+8%', icon: 'activity' },
+                { title: 'Critical Cases', value: '23', change: '-2%', icon: 'alert-circle' },
+                { title: 'Revenue', value: '$45,678', change: '+15%', icon: 'dollar-sign' }
+            ];
+
+            const recentActivities = [
+                { id: 1, patient: 'John Doe', action: 'Completed checkup', time: '2 hours ago' },
+                { id: 2, patient: 'Jane Smith', action: 'Lab results available', time: '3 hours ago' },
+                { id: 3, patient: 'Robert Johnson', action: 'Appointment scheduled', time: '5 hours ago' },
+                { id: 4, patient: 'Emily Davis', action: 'Prescription updated', time: '6 hours ago' }
+            ];
+
+            return (
+                <div className="p-6">
+                    <div className="mb-8">
+                        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
+                        <p className="text-gray-600 mt-2">Welcome to your healthcare platform</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        {stats.map((stat, index) => (
+                            <div key={index} className="bg-white rounded-lg shadow p-6">
+                                <div className="flex items-center justify-between">
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-600">{stat.title}</p>
+                                        <p className="text-2xl font-bold text-gray-900 mt-1">{stat.value}</p>
+                                        <p className="text-sm text-green-600 mt-1">{stat.change}</p>
+                                    </div>
+                                    <div className="bg-blue-500 p-3 rounded-full">
+                                        <i data-lucide={stat.icon} className="h-6 w-6 text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="bg-white rounded-lg shadow">
+                            <div className="px-6 py-4 border-b border-gray-200">
+                                <h2 className="text-lg font-semibold text-gray-900">Recent Activities</h2>
+                            </div>
+                            <div className="p-6">
+                                <div className="space-y-4">
+                                    {recentActivities.map((activity) => (
+                                        <div key={activity.id} className="flex items-center justify-between">
+                                            <div>
+                                                <p className="text-sm font-medium text-gray-900">{activity.patient}</p>
+                                                <p className="text-sm text-gray-600">{activity.action}</p>
+                                            </div>
+                                            <span className="text-xs text-gray-500">{activity.time}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="bg-white rounded-lg shadow">
+                            <div className="px-6 py-4 border-b border-gray-200">
+                                <h2 className="text-lg font-semibold text-gray-900">Quick Actions</h2>
+                            </div>
+                            <div className="p-6">
+                                <div className="grid grid-cols-2 gap-4">
+                                    <button className="flex items-center justify-center px-4 py-3 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100">
+                                        <i data-lucide="users" className="h-5 w-5 mr-2"></i>
+                                        Add Patient
+                                    </button>
+                                    <button className="flex items-center justify-center px-4 py-3 bg-green-50 text-green-700 rounded-lg hover:bg-green-100">
+                                        <i data-lucide="calendar" className="h-5 w-5 mr-2"></i>
+                                        Schedule
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function App() {
+            const [user, setUser] = useState(null);
+
+            useEffect(() => {
+                lucide.createIcons();
+            }, []);
+
+            if (!user) {
+                return <LoginPage onLogin={setUser} />;
+            }
+
+            return (
+                <div className="min-h-screen bg-gray-50">
+                    <nav className="bg-white shadow-md">
+                        <div className="max-w-7xl mx-auto px-4">
+                            <div className="flex justify-between h-16">
+                                <div className="flex items-center">
+                                    <h1 className="text-xl font-bold text-blue-600">HealthCare+</h1>
+                                </div>
+                                <div className="flex items-center space-x-4">
+                                    <div className="text-sm">
+                                        <p className="font-medium text-gray-900">{user.displayName}</p>
+                                        <p className="text-gray-500">{user.email}</p>
+                                    </div>
+                                    <button 
+                                        onClick={() => setUser(null)}
+                                        className="p-2 text-gray-400 hover:text-gray-500"
+                                    >
+                                        <i data-lucide="log-out" className="h-5 w-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                    <main>
+                        <DashboardPage />
+                    </main>
+                </div>
+            );
+        }
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
